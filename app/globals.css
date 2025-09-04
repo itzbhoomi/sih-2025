@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
+/* 🎨 Global Theme Colors */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1E88E5;       /* Blue */
+  --color-primary-dark: #0D47A1;
+  --color-background: #F9FAFB;    /* Light bg */
+  --color-surface: #FFFFFF;
+  --color-text: #111827;          /* Neutral text */
+  --color-danger: #DC2626;        /* Red */
+  --color-warning: #F59E0B;       /* Yellow */
+  --color-success: #16A34A;       /* Green */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-background: #0F172A;
+    --color-surface: #1E293B;
+    --color-text: #F3F4F6;
   }
 }
 
+/* Base styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-background);
+  color: var(--color-text);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Utility classes */
+.btn-primary {
+  @apply px-4 py-3 rounded-lg text-white font-bold transition-transform transform hover:scale-105;
+  background-color: var(--color-primary);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+.text-danger {
+  color: var(--color-danger);
+}
+.text-warning {
+  color: var(--color-warning);
 }
